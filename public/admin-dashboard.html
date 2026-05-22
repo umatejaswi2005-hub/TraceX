@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - TraceX">
+    <title>Admin Dashboard | TraceX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 2rem;
+            min-height: calc(100vh - 180px);
+        }
+        .sidebar {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            height: fit-content;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .sidebar-menu li {
+            margin-bottom: 0.75rem;
+        }
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1rem;
+            color: var(--color-text-muted);
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(0, 119, 255, 0.1);
+            color: var(--color-accent);
+            transform: translateX(5px);
+        }
+        .admin-content {
+            background: var(--color-surface);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            min-height: 500px;
+        }
+        .section-panel {
+            display: none;
+        }
+        .section-panel.active {
+            display: block;
+        }
+        /* Custom Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .admin-table th {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            border-bottom: 2px solid var(--color-border);
+        }
+        .admin-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-main);
+        }
+        .admin-table tr:hover {
+            background: rgba(255, 255, 255, 0.01);
+        }
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+        .badge-info {
+            background-color: rgba(0, 119, 255, 0.15);
+            color: var(--color-accent);
+        }
+        .badge-success {
+            background-color: rgba(52, 199, 89, 0.15);
+            color: #34c759;
+        }
+        .badge-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--color-text-muted);
+        }
+        /* Form layouts */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .alert-success {
+            background: rgba(52, 199, 89, 0.1);
+            border: 1px solid #34c759;
+            color: #34c759;
+        }
+        .alert-error {
+            background: rgba(255, 59, 48, 0.1);
+            border: 1px solid #ff3b30;
+            color: #ff3b30;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff3b30;
+            cursor: pointer;
+            padding: 0.4rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .delete-btn:hover {
+            background: rgba(255, 59, 48, 0.1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="/" class="logo" style="display: flex; align-items: center;"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"> <span style="font-size: 1rem; color: var(--color-text-muted); font-weight: 400; margin-left: 10px;">| Control Center</span></a>
+            <div class="nav-actions">
+                <a href="/logout" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Main -->
+    <section class="section" style="padding-top: 130px; background: radial-gradient(circle at top, rgba(0,119,255,0.05), var(--color-primary-bg));">
+        <div class="container">
+            
+            <div id="alertBox" class="alert"></div>
+
+            <div class="dashboard-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active" onclick="switchPanel('overview', this)"><i class="fas fa-chart-pie"></i> Overview</a></li>
+                        <li><a href="#" onclick="switchPanel('bookings', this)"><i class="fas fa-calendar-check"></i> Manage Bookings</a></li>
+                        <li><a href="#" onclick="switchPanel('contacts', this)"><i class="fas fa-envelope-open-text"></i> Contact Inbox</a></li>
+                        <li><a href="#" onclick="switchPanel('mentors', this)"><i class="fas fa-user-friends"></i> Platform Mentors</a></li>
+                        <li><a href="#" onclick="switchPanel('blogs', this)"><i class="fas fa-newspaper"></i> Blog Content</a></li>
+                        <li style="margin-top: 1rem; border-top: 1px solid var(--color-border); padding-top: 1rem;"><a href="/"><i class="fas fa-home"></i> Back to Home</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content Panel -->
+                <main class="admin-content">
+                    
+                    <!-- 1. Overview Panel -->
+                    <div id="panel-overview" class="section-panel active">
+                        <h2>Dashboard Overview</h2>
+                        <p style="color: var(--color-text-muted); margin-bottom: 2rem;">Overview of platforms metrics and activities.</p>
+                        
+                        <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+                            <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="background: rgba(0, 119, 255, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--color-accent); font-size: 1.8rem;">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.2rem;">Booked Sessions</h4>
+                                    <p id="stat-bookings" style="font-size: 1.8rem; font-weight: 700; color: #fff; margin: 0;">0</p>
+                                </div>
+                            </div>
+                            <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="background: rgba(52, 199, 89, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #34c759; font-size: 1.8rem;">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.2rem;">Enquiries</h4>
+                                    <p id="stat-contacts" style="font-size: 1.8rem; font-weight: 700; color: #fff; margin: 0;">0</p>
+                                </div>
+                            </div>
+                            <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="background: rgba(255, 159, 10, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #ff9f0a; font-size: 1.8rem;">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.2rem;">Total Mentors</h4>
+                                    <p id="stat-mentors" style="font-size: 1.8rem; font-weight: 700; color: #fff; margin: 0;">0</p>
+                                </div>
+                            </div>
+                            <div class="card" style="padding: 1.5rem; display: flex; align-items: center; gap: 1.5rem;">
+                                <div style="background: rgba(175, 82, 222, 0.1); width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #af52de; font-size: 1.8rem;">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 0.2rem;">Blog Posts</h4>
+                                    <p id="stat-blogs" style="font-size: 1.8rem; font-weight: 700; color: #fff; margin: 0;">0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3>Recent Bookings</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Mentor</th>
+                                        <th>Topic</th>
+                                        <th>Date & Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentBookingsList">
+                                    <tr>
+                                        <td colspan="4" style="text-align: center;">Fetching data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 2. Bookings Panel -->
+                    <div id="panel-bookings" class="section-panel">
+                        <h2>Mentorship Session Bookings</h2>
+                        <p style="color: var(--color-text-muted);">Manage and view all students mentorship reservations.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Student Email</th>
+                                        <th>Requested Mentor</th>
+                                        <th>Topic</th>
+                                        <th>Schedule</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fullBookingsList">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center;">Fetching data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 3. Contacts Panel -->
+                    <div id="panel-contacts" class="section-panel">
+                        <h2>Contact Enquiries Inbox</h2>
+                        <p style="color: var(--color-text-muted);">View direct messages submitted by visitors on the Contact form.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Sender Name</th>
+                                        <th>Email / Phone</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contactsList">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center;">Fetching data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 4. Mentors Panel -->
+                    <div id="panel-mentors" class="section-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Platform Mentors</h2>
+                            <button class="btn btn-primary btn-sm" onclick="showMentorForm()"><i class="fas fa-plus"></i> Add New Mentor</button>
+                        </div>
+
+                        <!-- Mentor Form (Collapsible) -->
+                        <div id="mentorFormContainer" class="card" style="display: none; padding: 2rem; margin-bottom: 2.5rem; background: rgba(255, 255, 255, 0.01); border: 1px dashed var(--color-border);">
+                            <h3 style="margin-bottom: 1.5rem;">Add New Platform Mentor</h3>
+                            <form id="addMentorForm">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" id="m-name" required class="form-control" placeholder="E.g., Dr. Kavya Sharma">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">University / Institution *</label>
+                                        <input type="text" id="m-university" required class="form-control" placeholder="E.g., AIIMS Delhi">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Stream / Specialization *</label>
+                                        <input type="text" id="m-stream" required class="form-control" placeholder="E.g., MBBS / Medical">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">State / Region *</label>
+                                        <input type="text" id="m-location" required class="form-control" placeholder="E.g., Delhi">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tags (Comma-separated) *</label>
+                                    <input type="text" id="m-tags" required class="form-control" placeholder="E.g., NEET UG, Medical, Biology">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary btn-sm" style="margin-right: 10px;" onclick="hideMentorForm()">Cancel</button>
+                                    <button type="submit" class="btn btn-primary btn-sm">Add Mentor</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>University</th>
+                                        <th>Stream</th>
+                                        <th>Location</th>
+                                        <th>Tags</th>
+                                        <th style="width: 50px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="mentorsList">
+                                    <tr>
+                                        <td colspan="6" style="text-align: center;">Fetching data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 5. Blogs Panel -->
+                    <div id="panel-blogs" class="section-panel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Blog Content Management</h2>
+                            <button class="btn btn-primary btn-sm" onclick="showBlogForm()"><i class="fas fa-plus"></i> Publish New Post</button>
+                        </div>
+
+                        <!-- Blog Form (Collapsible) -->
+                        <div id="blogFormContainer" class="card" style="display: none; padding: 2rem; margin-bottom: 2.5rem; background: rgba(255, 255, 255, 0.01); border: 1px dashed var(--color-border);">
+                            <h3 style="margin-bottom: 1.5rem;">Publish New Blog Post</h3>
+                            <form id="publishBlogForm">
+                                <div class="form-grid" style="grid-template-columns: 2fr 1fr;">
+                                    <div class="form-group">
+                                        <label class="form-label">Blog Title *</label>
+                                        <input type="text" id="b-title" required class="form-control" placeholder="E.g., Understanding the CUET Exam Pattern">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Category / Subject *</label>
+                                        <input type="text" id="b-category" required class="form-control" placeholder="E.g., Admissions">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Post Content *</label>
+                                    <textarea id="b-content" required class="form-control" style="min-height: 200px; padding: 1rem;" placeholder="Write detailed content here..."></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary btn-sm" style="margin-right: 10px;" onclick="hideBlogForm()">Cancel</button>
+                                    <button type="submit" class="btn btn-primary btn-sm">Publish Post</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Post Title</th>
+                                        <th>Category</th>
+                                        <th>Author</th>
+                                        <th>Published Date</th>
+                                        <th style="width: 50px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="blogsList">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center;">Fetching data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Custom Alert System -->
+    <script>
+        function showAlert(msg, isError = false) {
+            const alertBox = document.getElementById('alertBox');
+            if (!alertBox) return;
+            alertBox.textContent = msg;
+            alertBox.className = `alert ${isError ? 'alert-error' : 'alert-success'}`;
+            alertBox.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+
+    <!-- Navigation & Switch Panel -->
+    <script>
+        function switchPanel(panelId, sidebarEl) {
+            // Update sidebar navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            if (sidebarEl) sidebarEl.classList.add('active');
+
+            // Hide/Show correct panels
+            document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+            const targetPanel = document.getElementById(`panel-${panelId}`);
+            if (targetPanel) targetPanel.classList.add('active');
+
+            // Load data when entering panel
+            if (panelId === 'overview') loadOverview();
+            else if (panelId === 'bookings') loadBookings();
+            else if (panelId === 'contacts') loadContacts();
+            else if (panelId === 'mentors') loadMentors();
+            else if (panelId === 'blogs') loadBlogs();
+        }
+
+        // Mentor form toggle
+        function showMentorForm() {
+            document.getElementById('mentorFormContainer').style.display = 'block';
+        }
+        function hideMentorForm() {
+            document.getElementById('mentorFormContainer').style.display = 'none';
+            document.getElementById('addMentorForm').reset();
+        }
+
+        // Blog form toggle
+        function showBlogForm() {
+            document.getElementById('blogFormContainer').style.display = 'block';
+        }
+        function hideBlogForm() {
+            document.getElementById('blogFormContainer').style.display = 'none';
+            document.getElementById('publishBlogForm').reset();
+        }
+    </script>
+
+    <!-- CRUD & Dynamic Data AJAX Script -->
+    <script>
+        // Form submissions
+        document.getElementById('addMentorForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('m-name').value;
+            const university = document.getElementById('m-university').value;
+            const stream = document.getElementById('m-stream').value;
+            const location = document.getElementById('m-location').value;
+            const tags = document.getElementById('m-tags').value;
+
+            try {
+                const response = await fetch('/api/admin/add-mentor', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, university, stream, location, tags })
+                });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    showAlert('Mentor added successfully!');
+                    hideMentorForm();
+                    loadMentors();
+                } else {
+                    showAlert(result.error || 'Failed to add mentor', true);
+                }
+            } catch (err) {
+                console.error(err);
+                showAlert('Server error adding mentor.', true);
+            }
+        });
+
+        document.getElementById('publishBlogForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('b-title').value;
+            const category = document.getElementById('b-category').value;
+            const content = document.getElementById('b-content').value;
+
+            try {
+                const response = await fetch('/api/admin/add-blog', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, category, content })
+                });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    showAlert('Blog post published successfully!');
+                    hideBlogForm();
+                    loadBlogs();
+                } else {
+                    showAlert(result.error || 'Failed to publish post', true);
+                }
+            } catch (err) {
+                console.error(err);
+                showAlert('Server error publishing blog post.', true);
+            }
+        });
+
+        // Load statistics and recent bookings for Overview panel
+        async function loadOverview() {
+            try {
+                const [bookingsRes, contactsRes, mentorsRes, blogsRes] = await Promise.all([
+                    fetch('/api/admin/bookings'),
+                    fetch('/api/admin/contacts'),
+                    fetch('/api/admin/mentors'),
+                    fetch('/api/admin/blogs')
+                ]);
+
+                if (!bookingsRes.ok || !contactsRes.ok || !mentorsRes.ok || !blogsRes.ok) {
+                    throw new Error('Some API requests failed');
+                }
+
+                const bookings = await bookingsRes.json();
+                const contacts = await contactsRes.json();
+                const mentors = await mentorsRes.json();
+                const blogs = await blogsRes.json();
+
+                // Populate metrics
+                document.getElementById('stat-bookings').textContent = bookings.length;
+                document.getElementById('stat-contacts').textContent = contacts.length;
+                document.getElementById('stat-mentors').textContent = mentors.length;
+                document.getElementById('stat-blogs').textContent = blogs.length;
+
+                // Render recent bookings (max 5)
+                const recentList = document.getElementById('recentBookingsList');
+                const recent = bookings.slice(0, 5);
+                
+                if (recent.length === 0) {
+                    recentList.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--color-text-muted);">No bookings available</td></tr>`;
+                    return;
+                }
+
+                recentList.innerHTML = recent.map(b => {
+                    const studentName = b.user_first ? `${b.user_first} ${b.user_last || ''}` : `User ID: ${b.user_id}`;
+                    const formattedDate = new Date(b.date_time).toLocaleString();
+                    return `
+                        <tr>
+                            <td><strong>${studentName}</strong></td>
+                            <td>${b.mentor_name}</td>
+                            <td><span class="badge badge-info">${b.topic || 'General'}</span></td>
+                            <td>${formattedDate}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                console.error('Error loading overview data:', err);
+                showAlert('Error loading dashboard overview.', true);
+            }
+        }
+
+        // Load bookings list
+        async function loadBookings() {
+            try {
+                const response = await fetch('/api/admin/bookings');
+                const bookings = await response.json();
+                const list = document.getElementById('fullBookingsList');
+
+                if (bookings.length === 0) {
+                    list.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--color-text-muted);">No sessions booked yet</td></tr>`;
+                    return;
+                }
+
+                list.innerHTML = bookings.map(b => {
+                    const studentName = b.user_first ? `${b.user_first} ${b.user_last || ''}` : 'N/A';
+                    const studentEmail = b.user_email || 'N/A';
+                    const formattedDate = new Date(b.date_time).toLocaleString();
+                    const badgeClass = b.status === 'confirmed' ? 'badge-success' : 'badge-secondary';
+                    
+                    return `
+                        <tr>
+                            <td><strong>${studentName}</strong></td>
+                            <td>${studentEmail}</td>
+                            <td>${b.mentor_name}</td>
+                            <td><span class="badge badge-info">${b.topic || 'General'}</span></td>
+                            <td>${formattedDate}</td>
+                            <td><span class="badge ${badgeClass}">${b.status || 'pending'}</span></td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                showAlert('Error loading bookings.', true);
+            }
+        }
+
+        // Load contact submissions
+        async function loadContacts() {
+            try {
+                const response = await fetch('/api/admin/contacts');
+                const contacts = await response.json();
+                const list = document.getElementById('contactsList');
+
+                if (contacts.length === 0) {
+                    list.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--color-text-muted);">No contact submissions in inbox</td></tr>`;
+                    return;
+                }
+
+                list.innerHTML = contacts.map(c => {
+                    const name = `${c.first_name || ''} ${c.last_name || ''}`.trim() || 'Anonymous';
+                    const contactInfo = `Email: ${c.email || 'N/A'}<br>Phone: ${c.phone || 'N/A'}`;
+                    const formattedDate = new Date(c.submitted_at).toLocaleString();
+                    
+                    return `
+                        <tr>
+                            <td><strong>${name}</strong></td>
+                            <td style="font-size: 0.85rem;">${contactInfo}</td>
+                            <td><strong>${c.subject || 'General Enquiry'}</strong></td>
+                            <td style="font-size: 0.9rem; max-width: 300px; word-wrap: break-word;">${c.message || ''}</td>
+                            <td style="font-size: 0.85rem;">${formattedDate}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                showAlert('Error loading contact inbox.', true);
+            }
+        }
+
+        // Load mentors list with delete
+        async function loadMentors() {
+            try {
+                const response = await fetch('/api/admin/mentors');
+                const mentors = await response.json();
+                const list = document.getElementById('mentorsList');
+
+                if (mentors.length === 0) {
+                    list.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--color-text-muted);">No platform mentors registered</td></tr>`;
+                    return;
+                }
+
+                list.innerHTML = mentors.map(m => {
+                    const tagsHTML = m.tags 
+                        ? m.tags.split(',').map(t => `<span class="badge badge-info" style="margin-right: 3px; font-size: 0.7rem;">${t.trim()}</span>`).join('') 
+                        : '';
+                    return `
+                        <tr>
+                            <td><strong>${m.name}</strong></td>
+                            <td>${m.university || ''}</td>
+                            <td>${m.stream || ''}</td>
+                            <td>${m.location || ''}</td>
+                            <td>${tagsHTML}</td>
+                            <td style="text-align: center;">
+                                <button class="delete-btn" onclick="deleteMentor(${m.id})" title="Remove Mentor"><i class="fas fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                showAlert('Error loading mentors list.', true);
+            }
+        }
+
+        async function deleteMentor(id) {
+            if (!confirm('Are you sure you want to remove this mentor from the platform?')) return;
+            try {
+                const response = await fetch(`/api/admin/mentor/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    showAlert('Mentor removed successfully.');
+                    loadMentors();
+                } else {
+                    showAlert(result.error || 'Failed to remove mentor', true);
+                }
+            } catch (err) {
+                console.error(err);
+                showAlert('Server error deleting mentor.', true);
+            }
+        }
+
+        // Load blogs list with delete
+        async function loadBlogs() {
+            try {
+                const response = await fetch('/api/admin/blogs');
+                const blogs = await response.json();
+                const list = document.getElementById('blogsList');
+
+                if (blogs.length === 0) {
+                    list.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--color-text-muted);">No blog posts published</td></tr>`;
+                    return;
+                }
+
+                list.innerHTML = blogs.map(b => {
+                    const formattedDate = new Date(b.created_at).toLocaleDateString();
+                    return `
+                        <tr>
+                            <td><strong>${b.title}</strong></td>
+                            <td><span class="badge badge-info">${b.category || 'General'}</span></td>
+                            <td>${b.author || 'Admin'}</td>
+                            <td>${formattedDate}</td>
+                            <td style="text-align: center;">
+                                <button class="delete-btn" onclick="deleteBlog(${b.id})" title="Delete Post"><i class="fas fa-trash-alt"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error(err);
+                showAlert('Error loading blogs list.', true);
+            }
+        }
+
+        async function deleteBlog(id) {
+            if (!confirm('Are you sure you want to delete this blog post?')) return;
+            try {
+                const response = await fetch(`/api/admin/blog/${id}`, { method: 'DELETE' });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    showAlert('Blog post deleted successfully.');
+                    loadBlogs();
+                } else {
+                    showAlert(result.error || 'Failed to delete blog post', true);
+                }
+            } catch (err) {
+                console.error(err);
+                showAlert('Server error deleting blog post.', true);
+            }
+        }
+
+        // Initialize view on load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOverview();
+        });
+    </script>
+
+</body>
+</html>

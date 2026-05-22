@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="My Account - User Dashboard">
+  <title>My Account - TraceX</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #4caf50;
+      --text-color: #333;
+      --background-color: #f8f9fa;
+      --border-color: #ddd;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--background-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-color);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--text-color);
+      transition: 0.3s;
+    }
+
+    /* Account Header */
+    .account-header {
+      padding: 40px 0;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+    }
+
+    .account-header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .account-header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* Dashboard Layout */
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 30px;
+      padding: 40px 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+    }
+
+    .sidebar-menu {
+      list-style: none;
+    }
+
+    .sidebar-menu li {
+      margin-bottom: 5px;
+    }
+
+    .sidebar-menu a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .sidebar-menu a:hover,
+    .sidebar-menu a.active {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    .sidebar-menu .logout {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .sidebar-menu .logout a {
+      color: #c33;
+    }
+
+    .sidebar-menu .logout a:hover {
+      background: #fee;
+    }
+
+    /* Dashboard Content */
+    .dashboard-content {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-card .icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .stat-card .value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 5px;
+    }
+
+    .stat-card .label {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .stat-card .sub-label {
+      font-size: 12px;
+      color: #999;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-card h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-card h2 a {
+      font-size: 14px;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .section-card h2 a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sessions List */
+    .sessions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .session-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      background: var(--background-color);
+      border-radius: 8px;
+    }
+
+    .session-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .session-info p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .session-status {
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .session-status.upcoming {
+      background: #e3f2fd;
+      color: #1976d2;
+    }
+
+    .session-status.completed {
+      background: #e8f5e9;
+      color: #388e3c;
+    }
+
+    /* Downloads List */
+    .downloads-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .download-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: var(--background-color);
+      border-radius: 8px;
+    }
+
+    .download-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .download-icon {
+      font-size: 32px;
+    }
+
+    .download-details h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .download-details p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Saved Mentors Table */
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background: var(--background-color);
+      font-weight: 600;
+      color: var(--text-color);
+    }
+
+    tr:hover {
+      background: var(--background-color);
+    }
+
+    .rating {
+      color: #ffc107;
+    }
+
+    /* Membership Info */
+    .membership-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border: 2px solid var(--primary-color);
+      border-radius: 12px;
+      padding: 30px;
+    }
+
+    .membership-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+
+    .membership-card p {
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    .membership-card .plan {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2c3e50;
+      color: var(--white);
+      padding: 40px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .footer-copyright {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 1199px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .dashboard-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        order: 2;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .session-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .download-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/mentorship">Mentorship</a></li>
+        <li><a href="/resources">Resources</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/account" class="active">My Account</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Account Header -->
+  <section class="account-header">
+    <div class="container">
+      <h1>My Account</h1>
+      <p id="userGreeting">Hi, Student! 👋</p>
+    </div>
+  </section>
+
+  <!-- Dashboard Layout -->
+  <div class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <ul class="sidebar-menu">
+          <li><a href="#" class="active">📊 Dashboard</a></li>
+          <li><a href="#">👤 My Profile</a></li>
+          <li><a href="#">📅 My Bookings</a></li>
+          <li><a href="#">📁 My Resources</a></li>
+          <li><a href="#">⭐ Saved Mentors</a></li>
+          <li><a href="#">💳 Billing</a></li>
+          <li><a href="#">⚙️ Settings</a></li>
+          <li class="logout"><a href="#" id="logoutBtn">🚪 Logout</a></li>
+        </ul>
+      </aside>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-content">
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="icon">🎓</div>
+            <div class="value">5</div>
+            <div class="label">Mentor Sessions</div>
+            <div class="sub-label">2 upcoming</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">📥</div>
+            <div class="value">12</div>
+            <div class="label">Resources Downloaded</div>
+            <div class="sub-label">3 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">💰</div>
+            <div class="value">₹2,500</div>
+            <div class="label">Account Balance</div>
+            <div class="sub-label">Credits available</div>
+          </div>
+          <div class="stat-card">
+            <div class="icon">📈</div>
+            <div class="value">75%</div>
+            <div class="label">Profile Strength</div>
+            <div class="sub-label">Complete your profile</div>
+          </div>
+        </div>
+
+        <!-- Upcoming Sessions -->
+        <div class="section-card">
+          <h2>Upcoming Sessions <a href="#">View All</a></h2>
+          <div class="sessions-list">
+            <div class="session-item">
+              <div class="session-info">
+                <h3>Rahul Verma - IIT JEE Preparation</h3>
+                <p>January 20, 2024 at 3:00 PM</p>
+              </div>
+              <span class="session-status upcoming">Upcoming</span>
+            </div>
+            <div class="session-item">
+              <div class="session-info">
+                <h3>Dr. Kavya Sharma - Medical Career Guidance</h3>
+                <p>January 25, 2024 at 4:00 PM</p>
+              </div>
+              <span class="session-status upcoming">Upcoming</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Downloads -->
+        <div class="section-card">
+          <h2>Recent Downloads <a href="/resources">Browse All Resources</a></h2>
+          <div class="downloads-list">
+            <div class="download-item">
+              <div class="download-info">
+                <div class="download-icon">📄</div>
+                <div class="download-details">
+                  <h3>IIT JEE Preparation Guide</h3>
+                  <p>Downloaded on Jan 15, 2024</p>
+                </div>
+              </div>
+              <a href="#" class="btn btn-secondary">Download</a>
+            </div>
+            <div class="download-item">
+              <div class="download-info">
+                <div class="download-icon">📊</div>
+                <div class="download-details">
+                  <h3>Career Roadmap Worksheet</h3>
+                  <p>Downloaded on Jan 12, 2024</p>
+                </div>
+              </div>
+              <a href="#" class="btn btn-secondary">Download</a>
+            </div>
+            <div class="download-item">
+              <div class="download-info">
+                <div class="download-icon">🎯</div>
+                <div class="download-details">
+                  <h3>Interview Preparation Guide</h3>
+                  <p>Downloaded on Jan 10, 2024</p>
+                </div>
+              </div>
+              <a href="#" class="btn btn-secondary">Download</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Mentors -->
+        <div class="section-card">
+          <h2>Saved Mentors <a href="#">View All (5)</a></h2>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mentor</th>
+                  <th>Expertise</th>
+                  <th>Rating</th>
+                  <th>Price</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rahul Verma</td>
+                  <td>JEE, Computer Science</td>
+                  <td class="rating">★★★★★</td>
+                  <td>₹500/session</td>
+                  <td><a href="#" class="btn btn-primary">Book Now</a></td>
+                </tr>
+                <tr>
+                  <td>Dr. Kavya Sharma</td>
+                  <td>NEET, Medical</td>
+                  <td class="rating">★★★★★</td>
+                  <td>₹600/session</td>
+                  <td><a href="#" class="btn btn-primary">Book Now</a></td>
+                </tr>
+                <tr>
+                  <td>Arjun Nair</td>
+                  <td>IISER, Research</td>
+                  <td class="rating">★★★★★</td>
+                  <td>₹450/session</td>
+                  <td><a href="#" class="btn btn-primary">Book Now</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Membership Info -->
+        <div class="membership-card">
+          <h3>Membership Information</h3>
+          <p>Current Plan: <span class="plan">Pro Plan</span></p>
+          <p>Renewal Date: February 15, 2024</p>
+          <a href="#" class="btn btn-primary">Upgrade Plan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3>TraceX</h3>
+          <p>Transform Your Career with Expert Guidance</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2024 TraceX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Check authentication and load user data
+    fetch('/api/user')
+      .then(response => response.json())
+      .then(data => {
+        if (data.authenticated) {
+          document.getElementById('userGreeting').textContent = `Hi, ${data.firstName}! 👋`;
+          
+          // Load account data
+          fetch('/api/account-data')
+            .then(response => response.json())
+            .then(accountData => {
+              console.log('Account data loaded:', accountData);
+            })
+            .catch(error => console.log('Error loading account data'));
+        } else {
+          window.location.href = '/login';
+        }
+      })
+      .catch(error => {
+        console.log('Not authenticated');
+        window.location.href = '/login';
+      });
+
+    // Logout functionality
+    document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+      e.preventDefault();
+      
+      try {
+        const response = await fetch('/api/logout', {
+          method: 'POST',
+        });
+        
+        if (response.ok) {
+          window.location.href = '/login';
+        }
+      } catch (error) {
+        console.error('Logout error:', error);
+      }
+    });
+  </script>
+</body>
+</html>

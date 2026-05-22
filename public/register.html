@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Register - TraceX Educational Mentorship">
+    <title>Register | TraceX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .auth-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+            text-align: center;
+        }
+        .alert-success {
+            background: rgba(52, 199, 89, 0.1);
+            border: 1px solid #34c759;
+            color: #34c759;
+        }
+        .alert-error {
+            background: rgba(255, 59, 48, 0.1);
+            border: 1px solid #ff3b30;
+            color: #ff3b30;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+            
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/mentors" class="nav-link">Mentors</a></li>
+                <li><a href="/contact" class="nav-link">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/login" class="btn btn-secondary">Login</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Register Section -->
+    <section class="section" style="padding-top: 150px; min-height: 100vh; background: radial-gradient(circle at top, rgba(0,119,255,0.05), var(--color-primary-bg)); display: flex; align-items: center;">
+        <div class="container auth-container">
+            <div class="card animate-on-scroll">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <div style="width: 60px; height: 60px; background: rgba(0, 119, 255, 0.1); color: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 1rem;">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h2>Create an Account</h2>
+                    <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Join TraceX to start booking mentorship sessions.</p>
+                </div>
+                
+                <div id="alertBox" class="alert"></div>
+
+                <form id="registerForm">
+                    <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" class="form-control" required placeholder="E.g., John">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" class="form-control" required placeholder="E.g., Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" class="form-control" required placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" class="form-control" placeholder="+91 9876543210">
+                    </div>
+
+                    <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">Password *</label>
+                            <input type="password" id="password" name="password" class="form-control" required placeholder="At least 6 characters">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password *</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required placeholder="Confirm password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-xl" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Register Account</button>
+                </form>
+
+                <div class="text-center" style="margin-top: 2rem; border-top: 1px solid var(--color-border); padding-top: 1.5rem;">
+                    <p>Already have an account? <a href="/login" style="color: var(--color-accent); font-weight: 600;">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <div class="footer-bottom" style="border-top: none; margin-top: 0; padding-top: 0;">
+                &copy; 2024 TraceX. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const alertBox = document.getElementById('alertBox');
+
+        function showAlert(msg, isError = false) {
+            alertBox.textContent = msg;
+            alertBox.className = \`alert \${isError ? 'alert-error' : 'alert-success'}\`;
+            alertBox.style.display = 'block';
+        }
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = registerForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            alertBox.style.display = 'none';
+
+            if (password !== confirmPassword) {
+                showAlert('Passwords do not match', true);
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert('Password must be at least 6 characters', true);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password, firstName, lastName, phone }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showAlert(data.message || 'Registration successful! Redirecting...');
+                    setTimeout(() => {
+                        window.location.href = '/account';
+                    }, 1500);
+                } else {
+                    showAlert(data.error || 'Account already exists or registration failed. Please try logging in.', true);
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            } catch (error) {
+                console.error(error);
+                showAlert('An error occurred connecting to the server. Please try again.', true);
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TraceX Blog - Insights and Guidance">
+    <title>Blog | TraceX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+            
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/about" class="nav-link">About Us</a></li>
+                <li><a href="/blog" class="nav-link active">Blog</a></li>
+                <li><a href="/services" class="nav-link">Services</a></li>
+                <li><a href="/mentors" class="nav-link">Mentors</a></li>
+                <li><a href="/testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="/contact" class="nav-link">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/book" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section" style="padding-top: 150px; background: linear-gradient(to bottom, rgba(0,119,255,0.05), var(--color-primary-bg));">
+        <div class="container text-center animate-on-scroll">
+            <h1>Our Blog</h1>
+            <p style="max-width: 800px; margin: 1rem auto 0; font-size: 1.2rem;">
+                Insights, tips, and guidance for your academic journey.
+            </p>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid-3" id="blogsGrid">
+                <!-- Dynamic Content Loading... -->
+                <div style="grid-column: span 3; text-align: center; padding: 3rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--color-accent); margin-bottom: 1rem;"></i>
+                    <p>Loading blogs...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo" style="margin-bottom: 1.5rem; display: inline-block;"><img src="/images/logo.png" alt="TraceX" style="height: 50px; vertical-align: middle;"></a>
+                    <p style="font-size: 0.95rem;">Empowering students to make informed academic decisions through expert mentorship and guidance.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/mentors">Mentors</a></li>
+                        <li><a href="/book">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--color-accent);"></i> contact@tracex.in</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--color-accent);"></i> +91 8919820691</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email" class="form-control" style="padding: 0.6rem 1rem;">
+                        <button class="btn btn-primary" style="padding: 0.6rem 1.2rem;"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 TraceX. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        async function fetchBlogs() {
+            try {
+                const response = await fetch('/api/blogs');
+                if (!response.ok) throw new Error('Failed to fetch blogs');
+                const blogs = await response.json();
+                renderBlogs(blogs);
+            } catch (error) {
+                console.error(error);
+                document.getElementById('blogsGrid').innerHTML = `
+                    <div style="grid-column: span 3; text-align: center; padding: 3rem; color: #ff4444;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Error loading blogs. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderBlogs(blogs) {
+            const grid = document.getElementById('blogsGrid');
+            if (!grid) return;
+            if (blogs.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: span 3; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                        <i class="fas fa-book-open" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>No blog posts published yet.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = blogs.map(b => {
+                // Determine icon based on category
+                let iconClass = 'fa-book-open';
+                if (b.category && b.category.toLowerCase().includes('admission')) iconClass = 'fa-university';
+                else if (b.category && b.category.toLowerCase().includes('research')) iconClass = 'fa-flask';
+                else if (b.category && b.category.toLowerCase().includes('preparation')) iconClass = 'fa-pencil-alt';
+
+                return `
+                    <div class="card" style="padding: 0; overflow: hidden;">
+                        <div style="height: 200px; background: rgba(0,119,255,0.1); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas ${iconClass}" style="font-size: 3rem; color: var(--color-accent);"></i>
+                        </div>
+                        <div style="padding: 2rem;">
+                            <span class="tag" style="margin-bottom: 1rem; display: inline-block;">${b.category || 'General'}</span>
+                            <h3>${b.title}</h3>
+                            <p>${b.content.substring(0, 100)}${b.content.length > 100 ? '...' : ''}</p>
+                            <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 1rem;">By ${b.author || 'Admin'}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', fetchBlogs);
+    </script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet Our Mentors - TraceX">
+    <title>Mentors | TraceX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .filter-bar {
+            background: var(--color-surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--color-border);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-main);
+            border-radius: 8px;
+        }
+        .filter-select option {
+            background: var(--color-primary-bg);
+            color: var(--color-text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+            
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/about" class="nav-link">About Us</a></li>
+                <li><a href="/blog" class="nav-link">Blog</a></li>
+                <li><a href="/services" class="nav-link">Services</a></li>
+                <li><a href="/mentors" class="nav-link active">Mentors</a></li>
+                <li><a href="/testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="/contact" class="nav-link">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/book" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section" style="padding-top: 150px; background: linear-gradient(to bottom, rgba(0,119,255,0.05), var(--color-primary-bg));">
+        <div class="container text-center animate-on-scroll">
+            <h1>Meet Our Mentors</h1>
+            <p style="max-width: 800px; margin: 1rem auto 0; font-size: 1.2rem;">
+                TraceX mentors come from top institutions across India and provide practical guidance for competitive exams, academic planning, university admissions, and career development.
+                Whether you are preparing for State Level Entrance test or a Central Level University test, our mentors help students navigate their academic journey with confidence.
+            </p>
+        </div>
+    </section>
+
+    <!-- Mentors Section -->
+    <section class="section">
+        <div class="container">
+            <!-- Filter Bar -->
+            <div class="filter-bar animate-on-scroll">
+                <select class="filter-select">
+                    <option value="">Filter by University</option>
+                    <option value="iit">IITs</option>
+                    <option value="aiims">AIIMS</option>
+                    <option value="iiser">IISERs</option>
+                    <option value="central">Central Universities</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">Filter by Stream</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="medical">Medical</option>
+                    <option value="science">Pure Sciences</option>
+                    <option value="arts">Arts & Humanities</option>
+                </select>
+                <select class="filter-select">
+                    <option value="">Filter by State</option>
+                    <option value="delhi">Delhi</option>
+                    <option value="tamil-nadu">Tamil Nadu</option>
+                    <option value="west-bengal">West Bengal</option>
+                    <option value="maharashtra">Maharashtra</option>
+                </select>
+                <button class="btn btn-primary">Apply Filters</button>
+            </div>
+
+            <!-- Mentors Grid -->
+            <div class="grid-3" id="mentorsGrid">
+                <!-- Dynamic Content Loading... -->
+                <div style="grid-column: span 3; text-align: center; padding: 3rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--color-accent); margin-bottom: 1rem;"></i>
+                    <p>Loading mentors...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo" style="margin-bottom: 1.5rem; display: inline-block;"><img src="/images/logo.png" alt="TraceX" style="height: 50px; vertical-align: middle;"></a>
+                    <p style="font-size: 0.95rem;">Empowering students to make informed academic decisions through expert mentorship and guidance.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/mentors">Mentors</a></li>
+                        <li><a href="/book">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--color-accent);"></i> contact@tracex.in</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--color-accent);"></i> +91 8919820691</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email" class="form-control" style="padding: 0.6rem 1rem;">
+                        <button class="btn btn-primary" style="padding: 0.6rem 1.2rem;"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 TraceX. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        let mentorsList = [];
+
+        async function fetchMentors() {
+            try {
+                const response = await fetch('/api/mentors');
+                if (!response.ok) throw new Error('Failed to fetch mentors');
+                mentorsList = await response.json();
+                renderMentors(mentorsList);
+            } catch (error) {
+                console.error(error);
+                document.getElementById('mentorsGrid').innerHTML = `
+                    <div style="grid-column: span 3; text-align: center; padding: 3rem; color: #ff4444;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Error loading mentors. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderMentors(mentors) {
+            const grid = document.getElementById('mentorsGrid');
+            if (!grid) return;
+            if (mentors.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: span 3; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                        <i class="fas fa-user-slash" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>No mentors found matching your criteria.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = mentors.map(m => {
+                const tagsHTML = m.tags 
+                    ? m.tags.split(',').map(t => `<span class="tag">${t.trim()}</span>`).join('') 
+                    : '';
+                
+                // Determine icon based on stream
+                let iconClass = 'fa-user';
+                if (m.stream && m.stream.toLowerCase().includes('medical')) iconClass = 'fa-user-md';
+                else if (m.stream && m.stream.toLowerCase().includes('science')) iconClass = 'fa-user-graduate';
+                else if (m.stream && m.stream.toLowerCase().includes('computer')) iconClass = 'fa-laptop-code';
+
+                return `
+                    <div class="card mentor-card">
+                        <div class="mentor-image">
+                            <i class="fas ${iconClass}"></i>
+                        </div>
+                        <h3>${m.name}</h3>
+                        <p style="color: var(--color-accent); font-weight: 500; margin-bottom: 0.5rem;">${m.university || 'N/A'}</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">${m.stream || ''} | ${m.location || ''}</p>
+                        <div class="mentor-tags">
+                            ${tagsHTML}
+                        </div>
+                        <a href="/book?mentor=${encodeURIComponent(m.name)}" class="btn btn-secondary" style="width: 100%;">Book Appointment</a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Simple client-side filtering
+        function applyFilters() {
+            const selects = document.querySelectorAll('.filter-select');
+            const uniFilter = selects[0].value.toLowerCase();
+            const streamFilter = selects[1].value.toLowerCase();
+            const stateFilter = selects[2].value.toLowerCase();
+
+            const filtered = mentorsList.filter(m => {
+                const uniMatch = !uniFilter || (m.university && m.university.toLowerCase().includes(uniFilter));
+                const streamMatch = !streamFilter || (m.stream && m.stream.toLowerCase().includes(streamFilter));
+                const stateMatch = !stateFilter || (m.location && m.location.toLowerCase().includes(stateFilter));
+                return uniMatch && streamMatch && stateMatch;
+            });
+
+            renderMentors(filtered);
+        }
+
+        const filterBtn = document.querySelector('.filter-bar button');
+        if (filterBtn) {
+            filterBtn.addEventListener('click', applyFilters);
+        }
+
+        // Fetch on load
+        document.addEventListener('DOMContentLoaded', fetchMentors);
+    </script>
+</body>
+</html>

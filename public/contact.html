@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact TraceX - Educational Mentorship Platform">
+    <title>Contact Us | TraceX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .contact-info-card {
+            background: var(--color-surface);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--color-border);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 119, 255, 0.1);
+            color: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+            
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/about" class="nav-link">About Us</a></li>
+                <li><a href="/blog" class="nav-link">Blog</a></li>
+                <li><a href="/services" class="nav-link">Services</a></li>
+                <li><a href="/mentors" class="nav-link">Mentors</a></li>
+                <li><a href="/testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="/contact" class="nav-link active">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/book" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section" style="padding-top: 150px; background: linear-gradient(to bottom, rgba(0,119,255,0.05), var(--color-primary-bg));">
+        <div class="container text-center animate-on-scroll">
+            <h1>Contact TraceX</h1>
+            <p style="max-width: 800px; margin: 1rem auto 0; font-size: 1.2rem;">
+                Have questions regarding academic planning, career guidance, competitive exams, university admissions, or higher education opportunities?
+            </p>
+            <p style="max-width: 800px; margin: 1rem auto 0; font-size: 1.1rem; color: var(--color-text-main);">
+                Our team is here to support students and parents with personalised mentorship, academic guidance, and informed career counselling to help them make confident decisions about their future.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid-3" style="grid-template-columns: 1fr 2fr; gap: 4rem;">
+                
+                <!-- Contact Info -->
+                <div class="animate-on-scroll">
+                    <div class="contact-info-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h3>Email Us</h3>
+                        <p>contact@tracex.in</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <h3>Call Us</h3>
+                        <p>+91 8919820691</p>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Connect With Us</h4>
+                        <div class="social-links" style="justify-content: center;">
+                            <a href="#" class="social-link" style="background: #25D366; color: white;"><i class="fab fa-whatsapp"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="card animate-on-scroll">
+                    <h2 style="margin-bottom: 1.5rem;">Send us a message</h2>
+                    <form action="/api/contact" method="POST">
+                        <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" name="firstName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" name="lastName" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="form-group">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone Number *</label>
+                                <input type="tel" name="phone" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject *</label>
+                            <input type="text" name="subject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message *</label>
+                            <textarea name="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-xl" style="width: 100%; padding: 1rem;">Send Message</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Google Map Placeholder -->
+            <div class="card animate-on-scroll mt-xl" style="padding: 1rem;">
+                <div style="width: 100%; height: 400px; background: rgba(0,119,255,0.05); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+                    <i class="fas fa-map-marker-alt" style="font-size: 3rem; color: var(--color-accent); margin-bottom: 1rem;"></i>
+                    <h3>Google Maps Integration</h3>
+                    <p>Map placeholder. Embed actual iframe here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp CTA -->
+    <a href="https://wa.me/918919820691" class="btn btn-primary" style="position: fixed; bottom: 30px; right: 30px; border-radius: 50%; width: 60px; height: 60px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; background: #25D366; z-index: 1000; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo" style="margin-bottom: 1.5rem; display: inline-block;"><img src="/images/logo.png" alt="TraceX" style="height: 50px; vertical-align: middle;"></a>
+                    <p style="font-size: 0.95rem;">Empowering students to make informed academic decisions through expert mentorship and guidance.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/mentors">Mentors</a></li>
+                        <li><a href="/book">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--color-accent);"></i> contact@tracex.in</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--color-accent);"></i> +91 8919820691</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email" class="form-control" style="padding: 0.6rem 1rem;">
+                        <button class="btn btn-primary" style="padding: 0.6rem 1.2rem;"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 TraceX. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        const contactForm = document.querySelector('form[action="/api/contact"]');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(contactForm);
+                const data = {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    subject: formData.get('subject'),
+                    message: formData.get('message')
+                };
+
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        contactForm.innerHTML = `
+                            <div style="text-align: center; padding: 3rem 1rem; color: #34c759;">
+                                <i class="fas fa-check-circle" style="font-size: 4rem; margin-bottom: 1.5rem;"></i>
+                                <h2>Message Sent!</h2>
+                                <p style="color: var(--color-text-main); margin-top: 0.5rem;">Thank you for reaching out. A TraceX counsellor will get in touch with you shortly.</p>
+                            </div>
+                        `;
+                    } else {
+                        throw new Error(result.error || 'Failed to send message.');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    alert('There was a problem sending your message. Please try again.');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

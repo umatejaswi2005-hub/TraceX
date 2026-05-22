@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Career Resources & Tools - Free templates, guides, and resources to accelerate your growth">
+  <title>Resources - TraceX</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #4caf50;
+      --text-color: #333;
+      --background-color: #f8f9fa;
+      --border-color: #ddd;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--background-color);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary-color);
+    }
+
+    .nav-links .account-link {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: var(--text-color);
+      transition: 0.3s;
+    }
+
+    /* Header */
+    .page-header {
+      padding: 60px 0;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+    }
+
+    .page-header h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .page-header p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* Category Tabs */
+    .tabs-section {
+      padding: 40px 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tabs-container {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 12px 25px;
+      border: 2px solid var(--primary-color);
+      background: transparent;
+      color: var(--primary-color);
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Featured Resource */
+    .featured-section {
+      padding: 60px 0;
+      background: var(--white);
+    }
+
+    .featured-resource {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border-radius: 16px;
+      padding: 50px;
+    }
+
+    .featured-icon {
+      font-size: 120px;
+      text-align: center;
+    }
+
+    .featured-content h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+
+    .featured-content .category {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .featured-content p {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .featured-content ul {
+      margin-bottom: 25px;
+      padding-left: 20px;
+    }
+
+    .featured-content li {
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    /* Resources Grid */
+    .resources-section {
+      padding: 60px 0;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .resource-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .resource-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .resource-card .category {
+      background: var(--primary-color);
+      color: var(--white);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .resource-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-color);
+    }
+
+    .resource-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .resource-rating {
+      color: #ffc107;
+    }
+
+    .resource-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .resource-actions .btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Learning Paths */
+    .learning-paths-section {
+      padding: 60px 0;
+      background: var(--white);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 50px;
+    }
+
+    .learning-paths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .learning-path-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border-radius: 12px;
+      padding: 30px;
+      border: 2px solid var(--primary-color);
+    }
+
+    .learning-path-card .path-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .learning-path-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--text-color);
+    }
+
+    .learning-path-card p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .learning-path-card ul {
+      margin-bottom: 20px;
+      padding-left: 20px;
+    }
+
+    .learning-path-card li {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .learning-path-card .duration {
+      font-size: 13px;
+      color: var(--primary-color);
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2c3e50;
+      color: var(--white);
+      padding: 40px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .footer-copyright {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 1199px) {
+      .resources-grid,
+      .learning-paths-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .featured-resource {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .page-header h1 {
+        font-size: 32px;
+      }
+
+      .resources-grid,
+      .learning-paths-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-resource {
+        padding: 30px;
+      }
+
+      .tabs-container {
+        gap: 10px;
+      }
+
+      .tab-btn {
+        padding: 10px 18px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/mentorship">Mentorship</a></li>
+        <li><a href="/resources" class="active">Resources</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="/account" class="account-link">My Account</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Career Resources & Tools</h1>
+      <p>Free templates, guides, and resources to accelerate your growth</p>
+    </div>
+  </section>
+
+  <!-- Category Tabs -->
+  <section class="tabs-section">
+    <div class="container">
+      <div class="tabs-container">
+        <button class="tab-btn active">All Resources</button>
+        <button class="tab-btn">Resume Templates</button>
+        <button class="tab-btn">Interview Guides</button>
+        <button class="tab-btn">Cover Letters</button>
+        <button class="tab-btn">Career Planning</button>
+        <button class="tab-btn">Worksheets</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Resource -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-resource">
+        <div class="featured-icon">📚</div>
+        <div class="featured-content">
+          <span class="category">Featured</span>
+          <h2>Complete IIT JEE Preparation Guide</h2>
+          <p>A comprehensive guide covering everything you need to know about IIT JEE preparation, from study plans to exam strategies.</p>
+          <ul>
+            <li>✓ Detailed study schedule for 12 months</li>
+            <li>✓ Subject-wise preparation strategies</li>
+            <li>✓ Previous year question analysis</li>
+            <li>✓ Time management tips</li>
+            <li>✓ Mock test recommendations</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Grid -->
+  <section class="resources-section">
+    <div class="container">
+      <div class="resources-grid">
+        <!-- Resource 1 -->
+        <div class="resource-card">
+          <div class="resource-icon">📄</div>
+          <span class="category">Resume Template</span>
+          <h3>Professional Resume Template</h3>
+          <p>Clean and modern resume template perfect for fresh graduates and experienced professionals.</p>
+          <div class="resource-meta">
+            <span>⬇️ 2,450 downloads</span>
+            <span class="resource-rating">★★★★★</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 2 -->
+        <div class="resource-card">
+          <div class="resource-icon">🎯</div>
+          <span class="category">Interview Guide</span>
+          <h3>IIT JEE Interview Preparation</h3>
+          <p>Complete guide to crack IIT JEE interviews with common questions and expert tips.</p>
+          <div class="resource-meta">
+            <span>⬇️ 1,890 downloads</span>
+            <span class="resource-rating">★★★★★</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 3 -->
+        <div class="resource-card">
+          <div class="resource-icon">✉️</div>
+          <span class="category">Cover Letter</span>
+          <h3>Academic Cover Letter Template</h3>
+          <p>Professional cover letter template for university applications and academic positions.</p>
+          <div class="resource-meta">
+            <span>⬇️ 1,650 downloads</span>
+            <span class="resource-rating">★★★★☆</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (DOCX)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 4 -->
+        <div class="resource-card">
+          <div class="resource-icon">📊</div>
+          <span class="category">Career Planning</span>
+          <h3>Career Roadmap Worksheet</h3>
+          <p>Interactive worksheet to plan your career path and set achievable goals.</p>
+          <div class="resource-meta">
+            <span>⬇️ 1,420 downloads</span>
+            <span class="resource-rating">★★★★★</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (XLSX)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 5 -->
+        <div class="resource-card">
+          <div class="resource-icon">🏥</div>
+          <span class="category">Interview Guide</span>
+          <h3>NEET Preparation Guide</h3>
+          <p>Comprehensive guide for NEET exam preparation with subject-wise strategies.</p>
+          <div class="resource-meta">
+            <span>⬇️ 1,380 downloads</span>
+            <span class="resource-rating">★★★★★</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 6 -->
+        <div class="resource-card">
+          <div class="resource-icon">🎓</div>
+          <span class="category">Interview Guide</span>
+          <h3>CUET Interview Success Guide</h3>
+          <p>Expert tips and strategies to ace CUET interviews and group discussions.</p>
+          <div class="resource-meta">
+            <span>⬇️ 1,250 downloads</span>
+            <span class="resource-rating">★★★★☆</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 7 -->
+        <div class="resource-card">
+          <div class="resource-icon">🔬</div>
+          <span class="category">Interview Guide</span>
+          <h3>IISER Aptitude Test Guide</h3>
+          <p>Complete preparation guide for IISER Aptitude Test with sample questions.</p>
+          <div class="resource-meta">
+            <span>⬇️ 980 downloads</span>
+            <span class="resource-rating">★★★★★</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 8 -->
+        <div class="resource-card">
+          <div class="resource-icon">📝</div>
+          <span class="category">Worksheet</span>
+          <h3>Goal Setting Worksheet</h3>
+          <p>Structured worksheet to set SMART goals and track your progress effectively.</p>
+          <div class="resource-meta">
+            <span>⬇️ 890 downloads</span>
+            <span class="resource-rating">★★★★☆</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+
+        <!-- Resource 9 -->
+        <div class="resource-card">
+          <div class="resource-icon">💼</div>
+          <span class="category">Resume Template</span>
+          <h3>Research Resume Template</h3>
+          <p>Specialized resume template for research positions and academic applications.</p>
+          <div class="resource-meta">
+            <span>⬇️ 750 downloads</span>
+            <span class="resource-rating">★★★★★</span>
+          </div>
+          <div class="resource-actions">
+            <a href="#" class="btn btn-primary">Download (PDF)</a>
+            <a href="#" class="btn btn-secondary">Preview</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Paths -->
+  <section class="learning-paths-section">
+    <div class="container">
+      <h2 class="section-title">Learning Paths</h2>
+      <p class="section-subtitle">Structured learning paths to guide your career journey</p>
+      <div class="learning-paths-grid">
+        <!-- Path 1 -->
+        <div class="learning-path-card">
+          <div class="path-icon">🚀</div>
+          <h3>IIT JEE Preparation Path</h3>
+          <p>Complete roadmap to crack IIT JEE with structured study plans and resources.</p>
+          <ul>
+            <li>Foundation building</li>
+            <li>Subject mastery</li>
+            <li>Mock tests & analysis</li>
+            <li>Final revision</li>
+          </ul>
+          <div class="duration">⏱️ 12 months</div>
+          <a href="#" class="btn btn-primary">Start Learning</a>
+        </div>
+
+        <!-- Path 2 -->
+        <div class="learning-path-card">
+          <div class="path-icon">🏥</div>
+          <h3>Medical Aspirant Path</h3>
+          <p>Comprehensive path for NEET preparation and medical career planning.</p>
+          <ul>
+            <li>Biology fundamentals</li>
+            <li>Chemistry & Physics</li>
+            <li>Medical college selection</li>
+            <li>Career guidance</li>
+          </ul>
+          <div class="duration">⏱️ 12 months</div>
+          <a href="#" class="btn btn-primary">Start Learning</a>
+        </div>
+
+        <!-- Path 3 -->
+        <div class="learning-path-card">
+          <div class="path-icon">🔬</div>
+          <h3>Research Career Path</h3>
+          <p>Path for students interested in research careers and scientific exploration.</p>
+          <ul>
+            <li>Research fundamentals</li>
+            <li>IISER preparation</li>
+            <li>Lab skills</li>
+            <li>Research opportunities</li>
+          </ul>
+          <div class="duration">⏱️ 6 months</div>
+          <a href="#" class="btn btn-primary">Start Learning</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div>
+          <h3>TraceX</h3>
+          <p>Transform Your Career with Expert Guidance</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-copyright">
+        <p>&copy; 2024 TraceX. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Tab functionality
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Check authentication
+    fetch('/api/user')
+      .then(response => response.json())
+      .then(data => {
+        if (data.authenticated) {
+          const accountLink = document.querySelector('.account-link');
+          if (accountLink) {
+            accountLink.style.display = 'block';
+            accountLink.textContent = 'My Account';
+          }
+        }
+      })
+      .catch(error => console.log('Not authenticated'));
+  </script>
+</body>
+</html>

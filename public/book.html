@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a Mentorship Session - TraceX">
+    <title>Book Appointment | TraceX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo"><img src="/images/logo.png" alt="TraceX" style="height: 40px; vertical-align: middle;"></a>
+            
+            <ul class="nav-links">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/about" class="nav-link">About Us</a></li>
+                <li><a href="/blog" class="nav-link">Blog</a></li>
+                <li><a href="/services" class="nav-link">Services</a></li>
+                <li><a href="/mentors" class="nav-link">Mentors</a></li>
+                <li><a href="/testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="/contact" class="nav-link">Contact Us</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="/book" class="btn btn-primary">Book Appointment</a>
+            </div>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="section" style="padding-top: 150px; background: linear-gradient(to bottom, rgba(0,119,255,0.05), var(--color-primary-bg));">
+        <div class="container text-center animate-on-scroll">
+            <h1>Book a Mentorship Session</h1>
+            <p style="max-width: 800px; margin: 1rem auto 0; font-size: 1.2rem;">
+                Schedule a personalised mentorship session with experienced mentors from various top leading universities and institutions. Get guidance for state and central level exams, university admissions, academic planning, and career exploration through one-on-one online mentorship sessions.
+            </p>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="section">
+        <div class="container" style="max-width: 800px;">
+            <div class="card animate-on-scroll">
+                <form id="bookingForm" action="/api/book-session" method="POST">
+                    <div class="grid-3" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">Student Name *</label>
+                            <input type="text" name="name" class="form-control" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address *</label>
+                            <input type="email" name="email" class="form-control" required placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" name="phone" class="form-control" required placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Current Class / Education Level *</label>
+                            <select name="education_level" class="form-control" required>
+                                <option value="" disabled selected>Select level</option>
+                                <option value="class_11">Class 11</option>
+                                <option value="class_12">Class 12</option>
+                                <option value="ug_1st_year">UG 1st Year</option>
+                                <option value="ug_2nd_year">UG 2nd Year</option>
+                                <option value="ug_3rd_year">UG 3rd Year</option>
+                                <option value="pg">PG</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Exam Interest *</label>
+                            <select name="exam_interest" class="form-control" required>
+                                <option value="" disabled selected>Select exam</option>
+                                <option value="jee">JEE Main / Advanced</option>
+                                <option value="neet">NEET UG</option>
+                                <option value="cuet">CUET</option>
+                                <option value="iat">IISER Aptitude Test (IAT)</option>
+                                <option value="isi">ISI Admission Test</option>
+                                <option value="state_level">State Level Entrance</option>
+                                <option value="general">General Career Guidance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Mentor (Optional)</label>
+                            <select name="mentorName" class="form-control">
+                                <option value="Any Available Mentor">Any Available Mentor</option>
+                                <option value="Rahul Verma">Rahul Verma</option>
+                                <option value="Dr. Kavya Sharma">Dr. Kavya Sharma</option>
+                                <option value="Arjun Nair">Arjun Nair</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date & Time *</label>
+                            <input type="datetime-local" name="dateTime" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Course you want to pursue *</label>
+                            <input type="text" name="course_interest" class="form-control" required placeholder="e.g. B.Tech CS, MBBS, BS-MS">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mt-xl" style="margin-top: 1.5rem;">
+                        <label class="form-label">Any other questions? (Optional)</label>
+                        <textarea name="questions" class="form-control" placeholder="Tell us briefly what you want to discuss..."></textarea>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">Book Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="/" class="logo" style="margin-bottom: 1.5rem; display: inline-block;"><img src="/images/logo.png" alt="TraceX" style="height: 50px; vertical-align: middle;"></a>
+                    <p style="font-size: 0.95rem;">Empowering students to make informed academic decisions through expert mentorship and guidance.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/services">Services</a></li>
+                        <li><a href="/mentors">Mentors</a></li>
+                        <li><a href="/book">Book Session</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--color-accent);"></i> contact@tracex.in</li>
+                        <li><i class="fas fa-phone" style="margin-right: 10px; color: var(--color-accent);"></i> +91 8919820691</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="email" placeholder="Your email" class="form-control" style="padding: 0.6rem 1rem;">
+                        <button class="btn btn-primary" style="padding: 0.6rem 1.2rem;"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 TraceX. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check URL params for pre-selected mentor
+            const urlParams = new URLSearchParams(window.location.search);
+            const mentorParam = urlParams.get('mentor');
+            if(mentorParam) {
+                const select = document.querySelector('select[name="mentorName"]');
+                if(select) {
+                    select.value = mentorParam;
+                }
+            }
+
+            // AJAX form submission
+            const bookingForm = document.getElementById('bookingForm');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.textContent;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scheduling...';
+
+                    const formData = new FormData(bookingForm);
+                    const data = {
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        education_level: formData.get('education_level'),
+                        exam_interest: formData.get('exam_interest'),
+                        mentorName: formData.get('mentorName'),
+                        dateTime: formData.get('dateTime'),
+                        course_interest: formData.get('course_interest'),
+                        questions: formData.get('questions')
+                    };
+
+                    try {
+                        const response = await fetch('/api/book-session', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        const result = await response.json();
+
+                        if (response.ok && result.success) {
+                            bookingForm.innerHTML = `
+                                <div style="text-align: center; padding: 3rem 1rem; color: #34c759;">
+                                    <i class="fas fa-check-circle" style="font-size: 4rem; margin-bottom: 1.5rem;"></i>
+                                    <h2>Appointment Reserved!</h2>
+                                    <p style="color: var(--color-text-main); margin-top: 0.5rem; margin-bottom: 2rem;">
+                                        Your mentorship session has been scheduled successfully. You can view it under your account page.
+                                    </p>
+                                    <a href="/account" class="btn btn-primary">Go to My Account</a>
+                                </div>
+                            `;
+                        } else {
+                            if (response.status === 401) {
+                                // Redirect to login
+                                alert('Please login first to reserve a mentorship session.');
+                                window.location.href = '/login?redirect=/book';
+                            } else {
+                                throw new Error(result.error || 'Failed to submit booking reservation.');
+                            }
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert(err.message || 'There was an error booking your appointment. Please try again.');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalText;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

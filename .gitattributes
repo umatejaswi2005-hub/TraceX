@@ -1,0 +1,20 @@
+*               text=auto
+*.py            text eol=lf
+*.js            text eol=lf
+*.ts            text eol=lf
+*.json          text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+*.md            text eol=lf
+*.png           -text
+*.jpg           -text
+*.jpeg          -text
+*.gif           -text
+*.ico           -text
+*.woff          -text
+*.woff2         -text
+*.ttf           -text
+*.otf           -text
+*.eot           -text
+*.svg           -text
+*.pdf           -text
